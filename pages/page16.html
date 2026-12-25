@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="si">
+<head>
+<script src="../sfx.js"></script>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>#tb{display:flex;flex-direction:column;justify-content:space-around}.ln{display:flex;justify-content:flex-end;align-items:center;gap:20px;border-bottom:1px solid #e3edf3}
+.ln b{font-size:22px;color:#2358c9}.ln span{width:110px;text-align:left;font-size:16px}.ln small{color:#999}</style>
+</head>
+<body>
+<div class="sheet" style="--bg:#f4fbff"><h1>වෙනත් පාදවලින් ගණන් කරමු</h1><div class="row"><span class="big n red" id="ten">0</span><span>දහය</span></div>
+<div class="card grow" id="tb"></div><div class="row"><button class="btn blue" id="re" style="flex:.6">නැවතත්</button><button class="btn" id="go">ගණන් කරමු</button></div></div>
+<script src="lib.js"></script>
+<script>
+var n=0,L=[[16,'දාසය'],[9,'නවය'],[8,'අට'],[7,'හත'],[6,'හය'],[5,'පහ'],[4,'හතර'],[3,'තුන'],[2,'දෙක']];
+L.forEach(function(x){$('tb').insertAdjacentHTML('beforeend','<div class="ln"><b class="n">0</b><span>'+x[1]+' <small>('+x[0]+')</small></span></div>')});
+function draw(){$('ten').textContent=n;L.forEach(function(x,i){var b=$('tb').children[i].firstChild,s=n.toString(x[0]).toUpperCase();if(b.textContent!==s){b.textContent=s;pop(b)}})}
+$('go').onclick=function(){n++;draw()};$('re').onclick=function(){n=0;draw()};</script>
+</body>
+</html>

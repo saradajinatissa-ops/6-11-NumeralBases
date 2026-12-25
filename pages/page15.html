@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="si">
+<head>
+<script src="../sfx.js"></script>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>.calc{background:#333;border-radius:20px;padding:14px;color:#fff}.scr{background:#e9efe4;color:#222;border-radius:8px;min-height:36px;padding:3px 10px;text-align:right;font-size:18px;margin-top:6px}.big2{font-size:30px;min-height:48px}.sm2{text-align:right;font-size:12px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.keys button{height:58px;border:0;border-radius:12px;font:bold 28px Verdana;color:#900;background:radial-gradient(circle,#fff 30%,#999)}
+.keys button.s{font-size:19px}.keys .eq{grid-column:span 3;height:50px;background:radial-gradient(circle,#ffe58a 30%,#d9a516)}.keys button:active{transform:scale(.94)}</style>
+</head>
+<body>
+<div class="sheet" style="--bg:#f1f4f6"><h1>දෙකේ පාදයේ ගණකය</h1>
+<div class="calc"><div class="scr n" id="ex"></div><div class="scr n big2" id="v">0</div><div class="sm2">two</div>
+<div class="keys"><button data-k="0">0</button><button data-k="1">1</button><button data-k="del" class="s">DEL</button>
+<button data-k="+">+</button><button data-k="-">−</button><button data-k="clr" class="s">CLR</button><button data-k="=" class="eq">=</button></div>
+<div class="scr n big2" id="d" style="margin-top:12px">0</div><div class="sm2">ten</div></div></div>
+<script src="lib.js"></script>
+<script>
+var v='',a=null,op='',done=false;
+function show(){$('v').textContent=v||'0';$('d').textContent=(v.charAt(0)==='-'?'-':'')+parseInt(v.replace('-','')||'0',2)}
+function calc(){var x=parseInt(v||'0',2);return op==='+'?a+x:a-x}
+function str(n){return n.toString(2)}
+document.querySelector('.keys').onclick=function(e){var k=e.target.dataset.k;if(!k)return;
+ if(k==='0'||k==='1'){if(done){v='';done=false}if(v.length<12)v+=k}
+ else if(k==='del'){if(!done)v=v.slice(0,-1)}
+ else if(k==='clr'){v='';a=null;op='';$('ex').textContent=''}
+ else if(k==='='){if(a!==null){var b=v||'0',r=calc();$('ex').textContent=str(a)+' '+(op==='-'?'−':'+')+' '+b+' =';v=str(r);a=null;done=true;snd('good')}}
+ else{if(a!==null&&v!==''&&!done)a=calc();else if(v!=='')a=parseInt(v.replace('-',''),2)*(v.charAt(0)==='-'?-1:1);if(a===null)return;op=k;v='';done=false;$('ex').textContent=str(a)+' '+(k==='-'?'−':'+')}
+ show()};</script>
+</body>
+</html>

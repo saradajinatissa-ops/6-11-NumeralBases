@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="si">
+<head>
+<script src="../sfx.js"></script>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>.w{font-size:10.5px;line-height:1.2;font-weight:bold}</style>
+</head>
+<body>
+<div class="sheet" style="--bg:#e9fdfd"><h1>දෙකේ පාදයේ සංඛ්‍යාංකනය</h1>
+<p class="lead">මෙහිදී භාවිත වන්නේ ඉලක්කම් දෙකකි. එනම් 0 හා 1 පමණි. 1ට පසුව 10, 11ට පසුව 100, 111ට පසුව 1000, 1111ට පසුව 10000 යොදා අළුත් ස්ථානීය අගයක් එකතු කර ගත යුතු ය.</p>
+<div class="card"><div class="cols" id="cols"></div></div>
+<div class="card n" style="font-size:16px;line-height:1.7"><div id="eq" style="min-height:54px"></div></div>
+<div class="row"><div class="card" style="flex:1"><span class="big n blu" id="ten">0</span><div class="blu">දහය</div></div><div class="card" style="flex:1"><span class="big n red" id="two">0</span><div class="red">දෙක</div></div></div>
+<div class="row bottom"><button class="btn blue" onclick="n=0;draw()" style="flex:.6">මුල සිට</button><button class="btn" onclick="n=(n+1)%128;draw()">ගණින්න +1</button></div></div>
+<script src="lib.js"></script>
+<script>
+var n=0,W=['හැට හතර','තිස් දෙක','දාසය','අට','හතර','දෙක','එක'];
+BITS.forEach(function(v,i){var d=document.createElement('div');d.className='col';d.innerHTML='<div class="bulb"></div><div class="pv">'+v+'<small>2<sup>'+(6-i)+'</sup></small></div><div class="w">'+W[i]+'</div>';$('cols').appendChild(d)});
+function draw(){var a=[];BITS.forEach(function(v,i){var b=$('cols').children[i].firstChild,on=(n&v)>0;if(on!==b.classList.contains('on'))b.classList.toggle('on',on);b.textContent=on?1:0;if(on)a.push(v)});
+$('eq').textContent=a.length?a.join(' + ')+' = '+n:'0';$('ten').textContent=n;$('two').textContent=bin(n);pop($('two'))}
+draw();</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="si">
+<head>
+<script src="../sfx.js"></script>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>.val{font-size:15px;min-height:22px;color:#2358c9}</style>
+</head>
+<body>
+<div class="sheet" style="--bg:#ffeefb"><h1>දෙකේ පාදයේ සංඛ්‍යා දහය පාදයට හරවමු</h1>
+<p class="lead">දෙක පාදයට ස්ථානීය අගය අනුව දහය පාදයේ සංඛ්‍යාව සොයා ගන්න.</p>
+<div class="row"><b id="qn">1).</b><span class="big n red" id="q">1101</span><span class="red">දෙක</span></div>
+<div class="card"><div class="cols" id="cols"></div><div class="cols" id="vals" style="margin-top:5px"></div></div>
+<div class="card n" style="min-height:64px;font-size:19px;line-height:1.6" id="sum"></div>
+<div class="row"><span class="big n blu" id="out"></span><span class="blu">දහය</span></div>
+<div class="row bottom"><button class="btn blue" id="nw">වෙනත්</button><button class="btn" id="go">හරවන්න</button></div></div>
+<script src="lib.js"></script>
+<script>var cells=[],vals=[];BITS.forEach(function(v,i){var d=document.createElement('div');d.className='col';d.innerHTML='<div class="box" style="min-width:0;width:100%;cursor:default"></div><div class="pv">'+v+'<small>2<sup>'+(6-i)+'</sup></small></div>';cells.push(d.firstChild);$('cols').appendChild(d);var s=document.createElement('div');s.className='val n';$('vals').appendChild(s);vals.push(s)});
+function clearC(){cells.forEach(function(c,i){c.textContent='';c.classList.remove('cur');vals[i].textContent=''})}
+function step(s,i,done){var k=s.length-1-i;if(k<0){done();return}var j=6-k;cells.forEach(function(c){c.classList.remove('cur')});cells[j].textContent=s[i];cells[j].classList.add('cur');vals[j].textContent=+s[i]*BITS[j];pop(vals[j]);snd('drop');timer=setTimeout(function(){step(s,i+1,done)},550)}
+function sumText(s){var a=[];for(var i=0;i<s.length;i++)a.push(+s[i]*Math.pow(2,s.length-1-i));return a.join(' + ')}
+var timer=null;
+var s='1101';
+$('nw').onclick=function(){clearTimeout(timer);s=bin(rnd(2,127));$('q').textContent=s;$('qn').textContent=(parseInt($('qn').textContent)+1)+').';clearC();$('sum').textContent='';$('out').textContent='';$('go').disabled=false};
+$('go').onclick=function(){$('go').disabled=true;clearC();step(s,0,function(){cells.forEach(function(c){c.classList.remove('cur')});$('sum').textContent=sumText(s)+' =';$('out').textContent=parseInt(s,2);pop($('out'));stars();snd('good')})};</script>
+</body>
+</html>

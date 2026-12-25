@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="si">
+<head>
+<script src="../sfx.js"></script>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>#sumt{font-size:28px}.r{display:flex;justify-content:center;align-items:center;height:42px}.r span{width:29px}.r i{font-style:normal;width:34px}.r em{font:12px "Noto Sans Sinhala";width:34px;color:#2358c9}
+.r.car{height:22px;font-size:14px;color:#d02b4f}.r.line span{border-bottom:3px solid #333}.r.ans{color:#d02b4f;font-size:30px}.r.ans span{border-bottom:5px double #333;height:42px}.dec{margin-top:14px;font-size:16px;color:#2358c9;min-height:24px}</style>
+</head>
+<body>
+<div class="sheet" style="--bg:#fdf0fc"><h1>දෙකේ පාදයේ සංඛ්‍යා අඩු කරමු</h1><p class="lead">0 − 1 ඇති විට වැඩි ස්ථානයෙන් 1ක් ගෙන ආවිට එය <b>10 (දෙකක්)</b> ලෙස යොදා ගන්න. <i>පිළිතුර අඩු කළ සංඛ්‍යාවට එකතු කළ විට මුල් සංඛ්‍යාව ලැබෙන බවද දැක ගන්න.</i></p>
+<div class="card grow"><div class="row"><b id="qn">1).</b></div><div id="sumt" class="n"></div></div>
+<div class="msg blu" id="msg" style="font-size:14.5px;min-height:44px"></div>
+<div class="row"><button class="btn blue" id="nw">වෙනත්</button><button class="btn" id="go">අඩු කරමු</button></div></div>
+<script src="lib.js"></script>
+<script>var OP='-',a=13,b=7;function gen(){a=rnd(30,59);b=rnd(1,28)}
+var timer=null,W,R;
+function cellrow(cls,s,sign){var h='<div class="r '+cls+'"><i>'+(sign||'')+'</i>';for(var i=0;i<W;i++){var k=i-(W-s.length);h+='<span>'+(k>=0?s[k]:'')+'</span>'}return h+'<em>'+(cls==='car'?'':'දෙක')+'</em></div>'}
+function draw(){R=bin(OP==='+'?a+b:a-b);W=Math.max(bin(a).length,bin(b).length,R.length);var blank=new Array(W+1).join(' ');
+ $('sumt').innerHTML=cellrow('car',blank)+cellrow('',bin(a))+cellrow('line',bin(b),OP==='+'?'+':'−')+cellrow('ans',blank)+'<div class="dec" id="dec"></div>';$('msg').textContent='';$('go').disabled=false}
+function sp(c,k){return $('sumt').querySelector('.'+c).children[1+k]}
+$('nw').onclick=function(){clearTimeout(timer);gen();$('qn').textContent=(parseInt($('qn').textContent)+1)+').';draw()};
+$('go').onclick=function(){$('go').disabled=true;var c=0,p=0;
+ (function next(){ if(p>=W){$('dec').textContent='දහය පාදයෙන් :  '+a+' '+(OP==='+'?'+':'−')+' '+b+' = '+(OP==='+'?a+b:a-b);$('msg').textContent='පිළිතුර '+R+' (දෙක) ✔';stars();snd('good');return}
+  var k=W-1-p,x=(a>>p)&1,y=(b>>p)&1,t,d,say;
+  if(OP==='+'){t=x+y+c;d=t%2;var nc=t>1?1:0;say=x+' + '+y+(c?' + 1':'')+' = '+bin(t)+' → '+d+' ලියමු'+(nc?', 1 ඊළඟ ස්ථානයට':'');c=nc;if(nc&&k>0)sp('car',k-1).textContent=1}
+  else{var top=x-c,br=top<y?1:0;d=top-y+br*2;say=(c?'ණය දුන් පසු ':'')+(br?'0 හෝ කුඩා නිසා 1ක් ණයට ගමු: ':'')+(top+br*2)+' − '+y+' = '+d;say=(br?(c?'ණය දුන් පසු ඉලක්කම කුඩා වේ. ':'')+'වැඩි ස්ථානයෙන් 1ක් ගමු (එය 10 දෙකකි): ':(c?'ණය දුන් පසු: ':''))+bin(top+br*2)+' − '+y+' = '+d;c=br;if(br&&k>0)sp('car',k-1).textContent='−1'}
+  var el=sp('ans',k);el.textContent=d;pop(el);$('msg').textContent=say;snd('drop');p++;timer=setTimeout(next,1300)})()};
+draw();</script>
+</body>
+</html>

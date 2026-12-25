@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="si">
+<head>
+<script src="../sfx.js"></script>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>.rods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1;min-height:0}
+.rod{display:flex;flex-direction:column;min-height:0}.beads{flex:1;display:flex;flex-direction:column-reverse;align-items:center;gap:1px;background:linear-gradient(90deg,transparent calc(50% - 2px),#333 calc(50% - 2px) calc(50% + 2px),transparent calc(50% + 2px))}
+.beads i{width:56px;height:17px;flex:none;border-radius:9px;background:linear-gradient(#ffb25a,#e2541f);animation:drop .3s}</style>
+</head>
+<body>
+<div class="sheet" style="--bg:#f8fbe0"><h1>දහය පාදයේ සංඛ්‍යාංකනය</h1>
+<p class="lead">අප භාවිතා කරන සංඛ්‍යා සඳහා ඉලක්කම් දහයක් භාවිතා වේ. එනම් 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 යන රූප වේ. මේ දහය යොදා අපට ඕනෑම විශාල සංඛ්‍යාවක් සාදා ගත හැක. 9ට පසුව 10, 99ට පසුව 100, 999ට පසුව 1000 යොදා අළුත් ස්ථානීය අගයක් එකතු කර ගැනීම අපට හොඳින් වැටහේ.</p>
+<div class="rods card"><div class="rod"><div class="beads" id="r2"></div><div class="pv">සියය<small>10²</small></div></div><div class="rod"><div class="beads" id="r1"></div><div class="pv">දහය<small>10¹</small></div></div><div class="rod"><div class="beads" id="r0"></div><div class="pv">එක<small>10⁰</small></div></div></div>
+<div class="row n" style="font-size:19px"><span id="sum"></span><span class="big blu" id="num">0</span></div>
+<div class="row bottom"><button class="btn blue" onclick="n=0;draw()" style="flex:.6">මුල සිට</button><button class="btn" onclick="add(1)">ගණින්න +1</button><button class="btn green" onclick="add(10)" style="flex:.5">+10</button></div></div>
+<script src="lib.js"></script>
+<script>
+var n=0;
+function add(k){var o=n;n=(n+k)%1000;draw();if(Math.floor(n/10)!==Math.floor(o/10)&&k===1)snd('good')}
+function draw(){[0,1,2].forEach(function(i){var d=Math.floor(n/Math.pow(10,i))%10,r=$('r'+i);while(r.children.length>d)r.lastChild.remove();while(r.children.length<d)r.appendChild(document.createElement('i'))});
+$('num').textContent=n;pop($('num'));$('sum').textContent=Math.floor(n/100)*100+' + '+Math.floor(n/10)%10*10+' + '+n%10+' ='}
+draw();</script>
+</body>
+</html>

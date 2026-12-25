@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="si">
+<head>
+<script src="../sfx.js"></script>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>#scroll{overflow-y:auto}.ln{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:4px}.ln span{width:80px;text-align:right}.ln .box{height:34px;font-size:18px}
+.ok{width:36px;height:34px;border:0;border-radius:9px;background:#f3c935;font-size:19px}.msg{font-size:16px;min-height:22px}</style>
+</head>
+<body>
+<div class="sheet" style="--bg:#fdeede"><h1>දෙකේ පාදයට හැරවීම — අභ්‍යාසය</h1>
+<p class="lead">බෙදන්න. ලබ්ධිය ලියා ↵ ඔබා ශේෂය ලියන්න. අවසානයේ පිළිතුර ලියන්න.</p>
+<div class="row"><b id="qn">1).</b><span class="big n blu" id="q">26</span><span class="blu">දහය</span></div>
+<div class="card grow" id="scroll"><div id="tb"></div></div>
+<div class="row"><span>පිළිතුර</span><div id="ans" style="width:190px"></div><span class="red">දෙක</span></div>
+<div class="msg" id="msg"></div>
+<div id="pad"></div><div id="sc"></div>
+<div class="row"><button class="btn blue" id="nw">වෙනත්</button><button class="btn" id="ck">හරි වැරදි</button></div></div>
+<script src="lib.js"></script>
+<script>
+$('sc').innerHTML=SCORE;var q=26,rows=[];box($('ans'),10);
+pad($('pad'),['0','1','2','3','4','5','6','7','8','9']);
+function line(prev){var d=document.createElement('div');d.className='ln';var a=document.createElement('div'),b=document.createElement('div');box(a,3);box(b,1);a.style.width='70px';
+ d.innerHTML='<span class="n">2 ) '+prev+'</span>';d.appendChild(a);d.insertAdjacentHTML('beforeend','<small>ශේෂය</small>');d.appendChild(b);$('tb').appendChild(d);var i=rows.push([a,b,prev])-1;
+ b._next=function(){if(a.textContent!==''&&+a.textContent>0){if(!rows[i+1])line(+a.textContent);return rows[i+1][0]}return $('ans')};
+ a.oninput2=function(){};
+ var go=document.createElement('button');go.className='ok';go.textContent='↵';go.onclick=function(){snd('tap');if(a.textContent!=='')pick(b)};d.appendChild(go);
+ $('scroll').scrollTop=999}
+function fresh(){rows=[];$('tb').innerHTML='';$('ans').textContent='';$('ans').className='box';delete $('ans').dataset.lock;$('msg').textContent='';$('ck').disabled=false;line(q);pick(rows[0][0])}
+$('nw').onclick=function(){q=rnd(2,99);$('qn').textContent=(parseInt($('qn').textContent)+1)+').';$('q').textContent=q;fresh()};
+$('ck').onclick=function(){$('ck').disabled=true;rows.forEach(function(r){r[0].classList.add(+r[0].textContent===Math.floor(r[2]/2)&&r[0].textContent!==''?'right':'wrong');r[1].classList.add(r[1].textContent===String(r[2]%2)?'right':'wrong');r[0].dataset.lock=r[1].dataset.lock=1});
+ var ok=$('ans').textContent===bin(q);$('ans').classList.add(ok?'right':'wrong');$('ans').dataset.lock=1;pick(null);judge(ok,ok?'':'නිවැරදි පිළිතුර '+bin(q))};
+fresh();</script>
+</body>
+</html>

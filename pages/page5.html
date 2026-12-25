@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="si">
+<head>
+<script src="../sfx.js"></script>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>.ln{display:flex;align-items:center;justify-content:center;gap:10px;height:23px;font-size:16px;animation:drop .3s}
+.ln span{color:#777;border-right:2px solid #333;padding-right:8px}.ln b{width:50px;text-align:right}.ln em{font-style:normal;width:50px;color:#2358c9}.ln em::before{content:"→ ";color:#999}
+.ln i{font-style:normal;font-size:12px}.ln u{text-decoration:none;font:bold 17px Verdana;color:#d02b4f}</style>
+</head>
+<body>
+<div class="sheet" style="--bg:#eae6f6"><h1>දහය පාදයේ සංඛ්‍යා දෙකේ පාදයට හැරවීම</h1>
+<p class="lead"><b>පහසු ක්‍රමයක්.</b> සංඛ්‍යාව නැවත නැවත 2න් බෙදමු. <b class="red">අංකය තට්ටු කර ඔබට කැමති සංඛ්‍යාවක් යෙදිය හැක.</b></p>
+<div class="row"><b id="qn">1).</b><div id="q" style="width:100px">26</div><span class="blu">දහය</span></div>
+<div class="card grow"><div id="tb" class="n"></div></div>
+<div class="row" style="min-height:36px"><span class="n red" style="font-size:25px" id="out"></span><span class="red">දෙක</span></div>
+<p class="sm" id="tip">2න් බෙදා ලැබෙන ශේෂ අග සිට මුලට ලියමු.</p>
+<div id="pad" style="display:none"></div>
+<div class="row"><button class="btn blue" id="nw">වෙනත්</button><button class="btn" id="go">බෙදන්න</button></div></div>
+<script src="lib.js"></script>
+<script>
+var q=$('q'),v=null,r='';box(q,3);q.textContent=26;
+pad($('pad'),['0','1','2','3','4','5','6','7','8','9']);
+q.onclick=function(){pick(q);q.textContent='';$('pad').style.display='flex';$('tip').style.display='none';reset()};
+function reset(){v=null;r='';$('tb').innerHTML='';$('out').textContent='';$('go').disabled=false}
+$('nw').onclick=function(){q.textContent=rnd(2,998);$('qn').textContent=(parseInt($('qn').textContent)+1)+').';pick(null);$('pad').style.display='none';$('tip').style.display='';reset()};
+$('go').onclick=function(){$('pad').style.display='none';$('tip').style.display='';pick(null);
+ if(v===null){v=+q.textContent;if(!v){v=null;q.textContent=26;return}}
+ var m=v%2,h=Math.floor(v/2);r=m+r;var d=document.createElement('div');d.className='ln';d.innerHTML='<span>2</span><b>'+v+'</b><em>'+h+'</em><i>ශේෂය <u>'+m+'</u></i>';$('tb').appendChild(d);v=h;$('out').textContent=r;pop($('out'));snd('drop');
+ if(!v){$('go').disabled=true;stars();snd('good')}};</script>
+</body>
+</html>
